@@ -2,7 +2,7 @@ To get started.
 
 Fist, create a new file in the root of the presto player directory, then add a file called `wpackio.server.js`:
 
-```
+```js
 module.exports = {
   // Your LAN IP or host where you would want the live server
   // Override this if you know your correct external IP (LAN)
