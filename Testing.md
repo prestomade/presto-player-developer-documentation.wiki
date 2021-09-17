@@ -8,7 +8,7 @@ Testing makes use of a few different types of tests:
 4. [Front-End JavaScript E2E Testing](#component-tests)
 
 # PHPUnit Tests
-PHPUnit tests are the basis for the backend of the site. Testing replies on the @wordpress/env package to run tests in a controlled Docker environment. This simplifies setting up PHPUnit on various machines since it's run in an isolated environment. Additionally, it also allows us to test with different php versions and more easily in a CI environment like GitHub Actions.
+PHPUnit tests are the basis for the backend of the plugin. Testing replies on the @wordpress/env package to run tests in a controlled Docker environment. This simplifies setting up PHPUnit on various machines since it's run in an isolated environment. Additionally, it also allows us to test with different php versions and more easily in a CI environment like GitHub Actions.
 
 Tests should be placed in the `tests/feature` or `tests/unit` directories for respective tests.
 
