@@ -105,7 +105,7 @@ yarn test:admin-e2e --watch
 # Component Tests
 Presto Player uses [StencilJS](https://stenciljs.com/docs/testing-overview) for it's various components, which provides it's own isolated testing environment for both "unit" and "e2e" tests. Component tests are run directly in the `packages/components` directory. 
 
-The benefit of component tests is we can easily see component data without needing to spin up WordPress or post content.
+The benefit of component tests is we can easily seed component data without needing to spin up WordPress or seed post content directly.
 
 Tests should be placed in the `tests` folder within the individual component directories.
 
