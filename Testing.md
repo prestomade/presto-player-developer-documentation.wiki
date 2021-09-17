@@ -91,13 +91,13 @@ yarn wp-env start
 Then run
 
 ```bash
-yarn test:e2e
+yarn test:admin-e2e
 ```
 
 or 
 
 ```bash
-yarn test:e2e --watch
+yarn test:admin-e2e --watch
 ```
 
 &nbsp;
