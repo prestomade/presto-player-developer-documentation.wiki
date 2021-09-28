@@ -1,4 +1,4 @@
-Presto Player makes use of lerna.js to use one build system to compile the multiple packages inside divi modules, beaver builder, elementor, and event it's player components.
+Presto Player makes use of lerna.js to use one build system to compile the multiple packages inside divi modules, beaver builder, elementor, and event its player components.
 
 ## Player Components
 Player components are created, tested and compiled with [StencilJS](https://stenciljs.com/). This is located in the packages/components directory. This includes almost all the player functionality.
