@@ -49,6 +49,7 @@ module.exports = {
   // This must have forward slash, otherwise it will not work.
   distPublicPath: undefined,
 
+  // allow ssl certifications in proxy.
   bsOverride: {
     https: {
       key: "/Users/andre/.config/valet/Certificates/presto.test.key",
