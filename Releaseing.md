@@ -7,6 +7,7 @@ https://share.zight.com/X6unmqdO
 # Vip Version
 https://share.zight.com/NQu58L4O
 
+```
 Hash code : Woo: 18734000847108:b51fbd0ce349b853bb7da3b849f488b5
 
 /**
@@ -20,6 +21,7 @@ Hash code : Woo: 18734000847108:b51fbd0ce349b853bb7da3b849f488b5
  * Domain Path: languages
  * Woo: 18734000847108:b51fbd0ce349b853bb7da3b849f488b5
  */
+```
 * Update plugin main file with header ^
 * Integrate VIPCS rulesets & solve all cases
 * Make sure to remove all prestomade licensing stuff (fields, SDK)
