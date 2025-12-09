@@ -1,6 +1,42 @@
 # Core Version
 https://share.zight.com/Z4upOb5j
 
+Absolutely. Here is the consolidated step-by-step list for the Presto Player Pro release process, formatted entirely in Markdown for clarity and easy reading.
+
+## 📝 Presto Player Core Release Process
+
+This checklist details the steps from preparation through to post-release verification.
+
+### 1. 🛠️ Preparation and Branching
+
+* **Create Release Branch:** Create a dedicated branch from `master` (e.g., `release/vX.Y.Z`). All subsequent changes for this version are committed here.
+* **Update Version Numbers:** Update the stable version string in the main plugin file (`presto-player.php`) and in `readme.txt` to the new version (e.g., **v1.2.3**).
+* **Draft Changelog:** Finalize the release notes/changelog entry in the appropriate file (e.g., `changelog.txt`).
+* **Final Code Review:** Perform a final, focused code review on the dedicated release branch.
+* **Run Final QA/Tests:** Execute full quality assurance and testing on a staging environment using the code from the release branch.
+* **Get Final Approval:** Share the release branch for final review and sign-off from a second developer/stakeholder.
+
+### 2. 🚀 Release and Deployment
+
+* **Merge to Master:** **Merge the `release/vX.Y.Z` branch into `master`** (using a **non-squash** merge to preserve individual commits).
+* **Create & Publish Release Tag:** Create and publish the version tag on GitHub (e.g., `v1.2.3`) pointing to the newly merged `master` commit. **This action triggers the deployment.**
+* **Monitor Deployment:** Check the progress and confirm the successful completion of the triggered GitHub Action (or equivalent CI/CD pipeline).
+
+### 3. ✅ Verification and Communication
+
+* **Check Successful Release:** Verify that the update notification is successfully received on a test WordPress site running an older version of the plugin.
+* **Quick Sanity Check (Live):** Update a test site with the **latest released version** and quickly verify critical functionality (e.g., video playback, licensing).
+* **Internal Communication:** Inform the **Support Team** and internal stakeholders via the dedicated channel (e.g., `#pp-dev`).
+* **Public Communication:** Publish the official changelog and release notes on the product website or blog.
+
+### 4. 🧹 Cleanup
+
+* **Delete Release Branch:** Delete the temporary `release/vX.Y.Z` branch.
+* **Reset for Development:** Ensure your main development branch (e.g., `develop`) is synced with `master` to begin work on the next version.
+
+---
+
+
 # Pro Version
 https://share.zight.com/X6unmqdO
 
