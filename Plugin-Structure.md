@@ -20,7 +20,7 @@ You can use our player in Gutenberg/react environments by importing the @presto-
 ## Admin scripts
 The admin blocks and other scripts are located in the `src` folder of the plugin and utilize lerna.js to import the sub packages (@presto-player/react) for example.
 
-##BSF Analytics Integration
+## BSF Analytics Integration
 Overview
 
 BSF Analytics is used to collect plugin-level usage statistics and configuration data. The integration is handled entirely on the backend.
