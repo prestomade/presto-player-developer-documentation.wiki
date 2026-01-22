@@ -27,29 +27,25 @@ BSF Analytics is used to collect plugin-level usage statistics and configuration
 
 Implementation Steps - 
 
-Analytics Initialization
+1 - Analytics Initialization
 
-Added analytics-related code in inc/utils/analytics.php.
+2 - Added analytics-related code in inc/utils/analytics.php.
 
-Initialized BSF Analytics via composer.json using the brainstormforce/bsf-analytics package.
+3 - Initialized BSF Analytics via composer.json using the brainstormforce/bsf-analytics package.
 
-Composer Setup
+Composer Setup - 
 
-The package is installed via a VCS repository.
+1 - The package is installed via a VCS repository.
 
-Analytics library is placed under:
+2 - Analytics library is placed under:
 
-inc/lib/bsf-analytics
-
+3 - inc/lib/bsf-analytics
 
 Data Collection - 
 
 Plugin statistics (such as total spaces, integration type counts, settings, etc.) are prepared in PHP.
 
-Data is filtered using:
-
-apply_filters( 'suredash_bsf_analytics_data', $stats_data );
-
+Data is filtered using: apply_filters( 'suredash_bsf_analytics_data', $stats_data );
 
 Analytics Dashboard - 
 
