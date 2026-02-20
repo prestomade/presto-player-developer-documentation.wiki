@@ -64,3 +64,74 @@ Hash code : Woo: 18734000847108:b51fbd0ce349b853bb7da3b849f488b5
 * VIPCS ruleset: https://github.com/brainstormforce/astra-addon/blob/next-release/phpcs.xml.dist
 * Provide a zip file, named presto-player-pro.zip, with the source code. Top root directory in the zip must be presto-player-pro. The file size cannot exceed 64 MB.
 * Review final & share zip to upload :tada:
+
+---
+
+## Build Commands Reference
+
+### Free Plugin (`presto-player/`)
+
+```bash
+# Full release build (recommended)
+yarn plugin:release
+```
+
+This command runs:
+1. `composer install` — install PHP dependencies
+2. `yarn makepot` — regenerate translation POT file
+3. `composer install --no-dev` — strip dev dependencies
+4. `yarn build:workspace` — build all workspace packages
+5. `yarn build` — build main plugin assets
+6. Creates distributable ZIP
+
+Individual steps:
+```bash
+yarn build              # Production JS/CSS build
+yarn build:workspace    # Build workspace packages (components, components-react)
+yarn makepot            # Regenerate languages/presto-player.pot
+```
+
+### Pro Plugin (`presto-player-pro/`)
+
+```bash
+# Standard (licensed) build
+npm run build:license
+# Runs: composer install → makepot → composer install --no-dev → gulp buildPro
+
+# VIP build (no licensing)
+npm run build:vip
+# Runs: COMPOSER=composer-vip.json composer update → makepot → gulp buildVip
+
+# Create both variants + ZIP files
+npm run package
+# Output in package/pro/ and package/vip/
+```
+
+### VIP Zip Requirements
+
+- Top-level directory in ZIP must be `presto-player-pro`
+- File size must not exceed 64 MB
+- Must exclude `inc/Services/License/`
+- Must pass VIPCS ruleset: `composer run lint`
+
+---
+
+## Version Bump Checklist
+
+When bumping version numbers for a release:
+
+**Free plugin:**
+- `presto-player.php` — `Version:` header + `PRESTO_PLAYER_VERSION` constant
+- `readme.txt` — `Stable tag:` + `== Changelog ==` entry
+
+**Pro plugin:**
+- `presto-player-pro.php` — `Version:` header
+- `changelog.txt` — new version entry
+
+---
+
+## Related Pages
+
+- [Contributing-Guide](Contributing-Guide)
+- [Testing-Guide](Testing-Guide)
+- [Pro-Plugin-Architecture](Pro-Plugin-Architecture)

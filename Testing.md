@@ -130,3 +130,89 @@ yarn test
 ```bash
 yarn test.watch
 ```
+
+---
+
+## Playwright E2E Tests
+
+In addition to the Jest-based admin E2E tests above, Presto Player also uses [Playwright](https://playwright.dev/) for end-to-end browser testing.
+
+Tests are located in `tests-e2e/` and use `.spec.{js,ts}` naming.
+
+### Prerequisites
+
+- wp-env must be running (`yarn wp-env start`)
+- Playwright browsers installed
+
+### Installation
+
+```bash
+yarn
+composer install
+# Install Playwright browsers (first time):
+npx playwright install
+```
+
+### Usage
+
+```bash
+yarn test:e2e:playwright         # Run all Playwright tests
+yarn test:e2e:playwright:ui      # Playwright UI mode (visual test runner)
+yarn test:e2e:playwright:debug   # Debug mode (step through tests)
+yarn test:e2e:playwright:trace   # Run with tracing enabled
+```
+
+---
+
+## Updated Command Reference
+
+> Note: Some commands in the sections above reference older script names. The current canonical commands from `package.json` are:
+
+| Purpose | Command |
+|---------|---------|
+| PHP unit tests | `yarn test:php` |
+| PHP failing tests only | `yarn test:php:failing` |
+| JS unit tests | `yarn test:unit` |
+| Admin E2E (Jest) | `yarn test:e2e` |
+| Playwright E2E | `yarn test:e2e:playwright` |
+| Direct PHPUnit | `composer test` |
+
+---
+
+## Test File Locations
+
+| Test Type | Location |
+|-----------|----------|
+| PHP unit | `tests/unit/` |
+| PHP feature | `tests/feature/` |
+| JS unit | `src/**/test/*.spec.js` |
+| Admin E2E (Jest) | `tests-e2e/` |
+| Playwright E2E | `tests-e2e/` (`.spec.ts` files) |
+
+### Example PHP unit test classes
+
+- `ActivatorTest.php`
+- `DatabaseTablesTest.php`
+- `PlayerTest.php`
+- `PresetTest.php`
+- `VisitsTest.php`
+- `ShortcodeTest.php`
+- `RewriteRulesManagerTest.php`
+- `Pro/` — Pro-specific tests
+
+### Example PHP feature test classes
+
+- `analytics/`
+- `blocks/`
+- `email-collection/`
+- `email-provider/`
+- `models/`
+- `ReusableMediaTest.php`
+- `SearchExclusionTest.php`
+
+---
+
+## Related Pages
+
+- [Getting-Started](Getting-Started)
+- [Contributing-Guide](Contributing-Guide)
