@@ -196,7 +196,7 @@ presto-player-pro/
 │   ├─ Services/
 │   │   ├─ API/               # REST controllers (Bunny, email providers, analytics)
 │   │   ├─ Bunny/             # BunnyService + CDN/Storage request classes
-│   │   ├─ License/           # License system (excluded in VIP builds)
+│   │   ├─ License/           # License system
 │   │   ├─ ActiveCampaign/
 │   │   ├─ Mailchimp/
 │   │   ├─ MailerLite/
@@ -212,7 +212,7 @@ presto-player-pro/
 │   └─ Support/               # Base classes and utilities
 ├─ languages/
 ├─ composer.json              # Standard build
-├─ composer-vip.json          # VIP build (no licensing)
+├─ composer-vip.json          # Managed-hosting build variant
 ├─ gulpfile.js                # Gulp build tasks
 └─ package.json               # npm scripts
 ```

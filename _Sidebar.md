@@ -23,7 +23,6 @@
 - [BunnyCDN Integration](BunnyCDN-Integration)
 - [Email Providers](Email-Providers)
 
-## Quality & Release
+## Quality
 - [Testing Guide](Testing-Guide)
-- [Releasing](Releasing)
 - [Troubleshooting & FAQ](Troubleshooting-FAQ)

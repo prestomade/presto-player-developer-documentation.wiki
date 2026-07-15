@@ -136,15 +136,8 @@ Text domain: `presto-player` (free), `presto-player-pro` (pro)
 
 ---
 
-## Release Process
-
-See [Releasing](Releasing).
-
----
-
 ## Related Pages
 
 - [Getting-Started](Getting-Started)
 - [Testing-Guide](Testing-Guide)
-- [Releasing](Releasing)
 - [Architecture-Overview](Architecture-Overview)

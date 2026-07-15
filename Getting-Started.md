@@ -85,7 +85,7 @@ COMPOSER=composer-vip.json composer install
 Build commands (from `presto-player-pro/`):
 ```bash
 npm run build:license   # Standard pro build
-npm run build:vip       # VIP build (no licensing)
+npm run build:vip       # Managed-hosting build variant
 npm run package         # Both variants + ZIP files in package/
 ```
 

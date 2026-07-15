@@ -48,29 +48,7 @@ If the core plugin is too old (or not active), Pro shows an admin notice and doe
 
 ## License System
 
-License management is contained entirely within `Services/License/`. This directory is **excluded from VIP builds**.
-
-### License Flow
-
-1. On activation, redirect to license page if no key stored
-2. Admin enters key → `LicensedProduct::activate($key)` called
-3. Communicates with `my.prestomade.com` WooCommerce Software Licensing API
-4. Response code `s100` = new activation, `s101` = renewal
-5. Key stored via `Setting::update('license', 'key', $key)`
-
-### Build Variants
-
-| Variant | Licensing | Ruleset | Distribution |
-|---------|-----------|---------|--------------|
-| Standard (Pro) | Included (`Services/License/`) | WordPress + VIP-Go | Sold direct / WooCommerce |
-| VIP | Excluded | WordPress VIP | WordPress.com VIP |
-
-Build commands:
-```bash
-npm run build:license   # Standard pro build
-npm run build:vip       # VIP build (COMPOSER=composer-vip.json)
-npm run package         # Both + ZIP
-```
+Pro includes a licensing service under `Services/License/` that handles activation, validation, and automatic updates against the Presto Player store. The internal activation protocol, endpoints, and build-time details are not documented publicly. From an extension author's perspective, licensing is transparent — it gates updates only and does not affect the hooks, filters, or REST surface described elsewhere in this wiki.
 
 ---
 
@@ -108,7 +86,7 @@ presto-player-pro/
 │   ├─ Services/
 │   │   ├─ API/                 # REST controllers
 │   │   ├─ Bunny/               # BunnyService + CDN/Storage requests
-│   │   ├─ License/             # License management (excluded in VIP)
+│   │   ├─ License/             # License management
 │   │   ├─ ActiveCampaign/
 │   │   ├─ Mailchimp/
 │   │   ├─ MailerLite/
@@ -122,10 +100,9 @@ presto-player-pro/
 │   │   ├─ EmailExport.php
 │   │   └─ CoreInstaller.php
 │   └─ Support/                 # Base classes and utilities
-├─ composer.json                # Standard build
-├─ composer-vip.json            # VIP build
-├─ gulpfile.js                  # Build tasks
-└─ package.json                 # npm scripts
+├─ composer.json
+├─ gulpfile.js
+└─ package.json
 ```
 
 ---
@@ -167,4 +144,3 @@ Data is stored in `wp_options`. The `ArrayAccess` interface allows array-style a
 - [BunnyCDN-Integration](BunnyCDN-Integration)
 - [Email-Providers](Email-Providers)
 - [Settings-Reference](Settings-Reference)
-- [Releasing](Releasing)

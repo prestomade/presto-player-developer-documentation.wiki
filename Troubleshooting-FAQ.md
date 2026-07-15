@@ -92,9 +92,9 @@ Both plugin folders must be siblings in the `plugins/` directory.
 2. Verify the library ID is correct
 3. Check server error logs: `WP_DEBUG_LOG` in `wp-config.php`
 
-### File deletion error after the security patch
+### Permission error on file delete endpoints
 
-A past release patched an arbitrary file deletion vulnerability. If you are seeing permission errors on delete endpoints, ensure you are running an up-to-date version and that the user has `upload_files` capability.
+If you are seeing permission errors when deleting media, ensure you are running an up-to-date version of the plugin and that the user has the `upload_files` capability.
 
 ---
 
@@ -102,13 +102,13 @@ A past release patched an arbitrary file deletion vulnerability. If you are seei
 
 ### License activation fails
 
-- Ensure the site URL matches what was registered at `my.prestomade.com`
+- Ensure the site URL matches the one the license key is registered to
 - Try activation with `https://` if the site supports SSL
-- Check for response code: `s100` = new activation, `s101` = renewal — both are success codes
+- Confirm the key is active and has not reached its activation limit
 
 ### License page not appearing
 
-The license page only appears if `Services/License/` is included (standard Pro build). VIP builds exclude the license system by design.
+The license page only appears in the standard Pro build. Some managed-hosting distributions ship without the license UI by design.
 
 ---
 

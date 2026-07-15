@@ -34,15 +34,9 @@ BunnyService (Services/Bunny/BunnyService.php)
 
 ---
 
-## Configuration Settings (wp_options)
+## Configuration
 
-| Option Key | Description |
-|-----------|-------------|
-| `presto_player_bunny_stream_public` | Public library: `video_library_id`, `video_library_api_key`, `pull_zone_id`, `pull_zone_url`, `token_auth_key` |
-| `presto_player_bunny_stream_private` | Private library: same fields as public |
-| `presto_player_bunny_stream` | General: `hls_start_level` (default 480p), `disable_legacy_storage` |
-| `presto_player_bunny_pull_zone` | Pull zone details (stored via `PullZone` model) |
-| `presto_player_bunny_storage_zone` | Storage zone details (stored via `StorageZone` model) |
+Bunny account settings (library IDs, API keys, pull zone details, and token auth keys) are stored in `wp_options` and managed through the `SettingModel`-based models listed above (`Account`, `PullZone`, `StorageZone`). Credentials are entered by the site administrator in **Presto Player settings → BunnyCDN** and are never exposed to the frontend.
 
 ---
 
@@ -50,27 +44,20 @@ BunnyService (Services/Bunny/BunnyService.php)
 
 Bunny Stream supports two video library types:
 
-| Type | Access | URL Signing | HLS Auth |
-|------|--------|------------|----------|
-| Public | Open — no auth | Not required | No token needed |
-| Private | Restricted | Signed URLs with expiry | Token authentication |
+| Type | Access | Delivery |
+|------|--------|----------|
+| Public | Open — no auth | Standard CDN URL |
+| Private | Restricted | Time-limited signed URL + token-authenticated HLS |
 
-The `BunnyCDNBlock` checks the video's library type and injects the appropriate signed URL and HLS configuration via:
-
-```php
-add_filter( 'presto_player/block/default_attributes', [$this, 'addVideoAttributes'] );
-add_filter( 'presto_player/component/attributes',     [$this, 'injectSignedUrl'] );
-```
+The `BunnyCDNBlock` checks the video's library type and injects the appropriate playback configuration at render time. For private libraries, the raw storage URL is never sent to the browser — only a short-lived, server-generated URL is delivered.
 
 ---
 
 ## URL Signing
 
-`BunnyService` signs video URLs before they are served to the browser:
+For private videos, `BunnyService` replaces the raw video URL with a time-limited signed URL before the response reaches the browser. Signing is performed server-side and only runs once the account is fully configured (pull zone, library, and token auth key present).
 
-1. Checks `BunnyService::isSetup()` — validates that pull zone, library, and token key are configured
-2. On `presto_player_rest_prepared_response_item` filter: calls `maybeSignURL()` to replace the raw URL with a time-limited signed URL
-3. Signed URL format: `https://{pull-zone-url}/{video-id}/playlist.m3u8?token={hash}&expires={timestamp}`
+> The exact signing algorithm, token format, and filter wiring are intentionally not documented here. Extension developers should treat signed URLs as opaque and rely on the documented block attributes and REST responses rather than constructing URLs directly.
 
 ---
 
@@ -81,30 +68,13 @@ add_filter( 'presto_player/component/attributes',     [$this, 'injectSignedUrl']
 3. `BunnyVideosController` calls `BunnyVideoApiRequest` to create a video in the library
 4. File is uploaded to Bunny Stream via tus or direct upload
 5. Bunny transcodes to HLS
-6. `presto_player_videos_created` fires → `BunnyService::updateUserVideos()` stores `external_id` in user meta
-
----
-
-## User Video Meta
-
-`BunnyService` stores a list of each user's Bunny video IDs in user meta to scope API results:
-
-```php
-update_user_meta( $user_id, 'presto_bunny_video_ids', $video_ids );
-```
-
-This prevents users from seeing other users' videos in the Media Hub browser.
+6. `presto_player_videos_created` fires → user video ownership is recorded so the Media Hub only shows a user their own videos
 
 ---
 
 ## Storage API (Legacy)
 
-For direct file storage (not Stream), `Services/Bunny/Storage/StorageAPI.php` handles:
-- File upload to Bunny storage zone
-- File deletion
-- Directory listing
-
-> **Security Note:** A past release patched an arbitrary file deletion vulnerability in the Bunny CDN API endpoints. Always validate file paths and user permissions before processing delete requests.
+For direct file storage (not Stream), `Services/Bunny/Storage/StorageAPI.php` handles file upload, deletion, and directory listing against a Bunny storage zone. All storage operations validate the caller's capabilities and the target path before executing.
 
 ---
 

@@ -49,7 +49,7 @@ All services and integrations are components — they implement `register()` and
 | `Pro\Services\EmailCollection\EmailCollection` | Registers email gate hooks |
 | `Pro\Services\EmailExport` | CSV export of collected emails |
 | `Pro\Services\GoogleAnalytics` | GA4 event tracking for video events |
-| `Pro\Services\License\*` | License activation, validation, auto-update (excluded in VIP builds) |
+| `Pro\Services\License\*` | License activation, validation, and auto-update |
 | `Pro\Services\ActiveCampaign\ActiveCampaign` | Email provider integration |
 | `Pro\Services\Mailchimp\Mailchimp` | Email provider integration |
 | `Pro\Services\MailerLite\MailerLite` | Email provider integration |
@@ -93,7 +93,6 @@ These are the main extension points exposed to developers:
 | `presto_player/component/attributes` | Modify player component data at render time |
 | `presto_player_rest_prepared_response_item` | Modify REST API response items |
 | `presto_player_allowed_mime_types` | Extend allowed video MIME types |
-| `presto_player_*_permissions` | Override REST endpoint permission callbacks |
 | `presto_player_admin_block_script_options` | Inject JS variables into admin block editor |
 | `presto-settings-js-options` | Inject JS variables into settings page |
 | `presto_player/templates/player_tag` | Add HTML attributes to the player element |

@@ -29,7 +29,7 @@ Welcome to the developer-documentation wiki!
 ### Backend
 - [Services-and-Integrations](Services-and-Integrations) — All services, filters, actions
 - [Database-Schema](Database-Schema) — 6 custom tables with full column docs
-- [Pro-Plugin-Architecture](Pro-Plugin-Architecture) — Pro bootstrap, licensing, VIP builds
+- [Pro-Plugin-Architecture](Pro-Plugin-Architecture) — Pro bootstrap and component registration
 
 ### Hooks & Filters
 - [Hooks-and-Filters](Hooks-and-Filters) — Every hook/filter in the free + pro plugins, with examples
@@ -38,12 +38,11 @@ Welcome to the developer-documentation wiki!
 - [Hooks-and-Filters#api-examples](Hooks-and-Filters#api-examples) — Ready-to-use snippets: progress tracking, email capture, frontend player events
 
 ### Pro Features
-- [BunnyCDN-Integration](BunnyCDN-Integration) — Stream, storage, URL signing
+- [BunnyCDN-Integration](BunnyCDN-Integration) — Stream, storage, private video
 - [Email-Providers](Email-Providers) — ActiveCampaign, Mailchimp, MailerLite, FluentCRM, Webhooks
 
-### Quality & Release
+### Quality
 - [Testing-Guide](Testing-Guide) — PHPUnit, Jest, Playwright E2E
-- [Releasing](Releasing) — Release process for core, pro, and VIP
 - [Troubleshooting-FAQ](Troubleshooting-FAQ) — Common issues and fixes
 
 ---
