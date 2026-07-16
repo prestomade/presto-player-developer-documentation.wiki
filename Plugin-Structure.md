@@ -20,39 +20,6 @@ You can use our player in Gutenberg/react environments by importing the @presto-
 ## Admin scripts
 The admin blocks and other scripts are located in the `src` folder of the plugin and utilize lerna.js to import the sub packages (@presto-player/react) for example.
 
-## BSF Analytics Integration
-Overview - 
-
-BSF Analytics is used to collect plugin-level usage statistics and configuration data. The integration is handled entirely on the backend.
-
-Implementation Steps - 
-
-1 - Analytics Initialization
-
-2 - Added analytics-related code in inc/utils/analytics.php.
-
-3 - Initialized BSF Analytics via composer.json using the brainstormforce/bsf-analytics package.
-
-Composer Setup - 
-
-1 - The package is installed via a VCS repository.
-
-2 - Analytics library is placed under:
-
-3 - inc/lib/bsf-analytics
-
-Data Collection - 
-
-Plugin statistics (such as total spaces, integration type counts, settings, etc.) are prepared in PHP.
-
-Data is filtered using: apply_filters( 'suredash_bsf_analytics_data', $stats_data );
-
-Analytics Dashboard - 
-
-Once connected, analytics data becomes visible in the BSF Analytics dashboard, where plugin-specific tables and stats can be reviewed.
-
-⚠️ Note: No frontend JavaScript tracking is required. All analytics data is collected server-side.
-
 ---
 
 ## Free Plugin Directory Map (`presto-player/`)

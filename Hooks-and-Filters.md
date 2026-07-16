@@ -193,10 +193,8 @@ Mostly relevant if you're building on top of Presto Player rather than just usin
 | `presto_player_license_domain` | filter | site's `wpurl`, scheme stripped | The domain string sent to the licensing server — useful behind reverse proxies |
 | `presto_player_license_renew_url` | filter | `https://my.prestomade.com/my-account/` | The "Renew Now" link in the expired-license notice |
 | `presto_player_license_pricing_url` | filter | `https://prestoplayer.com/pricing/` | The "Buy Subscription" link in the no-key notice |
-| `presto_player_license_is_vip` | filter | computed | Whether this counts as a WP VIP-provisioned (always-licensed) build |
-| `presto_player_force_license_check` | filter | `false` | Forces the real license check to run even under `PRESTO_TESTSUITE` |
-
-All in `inc/Services/License/License.php` except the last, in `inc/Plugin.php:42`.
+| `presto_player_license_is_vip` | filter | computed | Whether this is a managed-hosting provisioned build |
+| `presto_player_force_license_check` | filter | `false` | Forces the license check to run in automated-test contexts |
 
 ---
 
